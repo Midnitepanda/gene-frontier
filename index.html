@@ -1985,7 +1985,7 @@ function joinGame(retry){const name=retry?NET.name:myName();if(!name)return;cons
  if(!retry)msg('Connecting…');else bar('<span>Reconnecting…</span>');
  const peer=NET.peer&&!NET.peer.destroyed?NET.peer:newPeer();NET.peer=peer;NET.name=name;NET.code=code;
  const go=()=>{const c=peer.connect(NPFX+code,{reliable:true});NET.conn=c;let ok=false;
-  const t=setTimeout(()=>{if(!ok){(retry?lost:()=>msg('Could not reach that game. Check the code, and that the host still has the game open.',true))()}},12000);
+  const t=setTimeout(()=>{if(!ok){(retry?lost:()=>msg('Could not reach that game. Check the code, and that the host still has the game open.',true))()}},25000);
   c.on('open',()=>{c.send({t:'hello',name})});
   c.on('data',d=>{if(!d||typeof d!=='object')return;
    if(d.t==='welcome'){ok=true;clearTimeout(t);NET.on=true;NET.host=false;NET.seat=d.seat;msg('');if(G&&!$('#app').hidden)bar('');else showLobby()}
