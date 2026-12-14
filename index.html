@@ -105,7 +105,11 @@ td small{color:var(--mute);font-weight:400}
 .pform h3{margin:4px 0 0}
 .pform label{display:flex;gap:12px;align-items:center}
 .pform input{flex:1}
-#netBox{display:grid;gap:12px}
+#netBox,#localBox{display:grid;gap:14px}
+#names{display:grid;gap:10px}
+.pform>.seg,#localBox>.row,#netBox>.row{margin-top:4px}
+#localBox>.row:last-child{margin-top:12px}
+.pform h3{margin-top:10px}
 #netBox .row input{flex:1;min-width:8em}
 #code{text-transform:uppercase;letter-spacing:.2em;font-weight:700;max-width:9em}
 .lobby{display:grid;gap:6px;margin:0;padding:0;list-style:none}
